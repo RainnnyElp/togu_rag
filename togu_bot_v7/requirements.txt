@@ -1,0 +1,6 @@
+beautifulsoup4>=4.12
+Flask>=3.0
+PyMySQL>=1.1
+python-dotenv>=1.0
+requests>=2.31
+gigachat>=0.2.0
