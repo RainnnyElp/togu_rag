@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOGU Gateways Demo</title>
+    <style>
+      :root {
+        --bg: #f3f7fb;
+        --card: #ffffff;
+        --text: #112033;
+        --muted: #60708a;
+        --line: #dce6f2;
+        --brand: #1d4ed8;
+        --brand-2: #0f172a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #ffffff 0%, var(--bg) 58%);
+        color: var(--text);
+      }
+      .hero {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 72px 24px 140px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #e9f0ff;
+        color: var(--brand);
+        font-size: 14px;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(42px, 6vw, 72px);
+        line-height: 0.98;
+        margin: 20px 0 20px;
+        letter-spacing: -0.04em;
+        max-width: 900px;
+      }
+      p.lead {
+        max-width: 760px;
+        font-size: 20px;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0 0 28px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+        margin-top: 42px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+      }
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 20px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .code {
+        margin-top: 38px;
+        padding: 22px;
+        background: #0f172a;
+        color: #dbeafe;
+        border-radius: 24px;
+        overflow: auto;
+        border: 1px solid rgba(219, 234, 254, 0.14);
+      }
+      code { font-family: "SFMono-Regular", ui-monospace, Menlo, monospace; font-size: 14px; }
+      .footer-note {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        backdrop-filter: blur(14px);
+        background: rgba(255,255,255,0.8);
+        border-bottom: 1px solid rgba(220, 230, 242, 0.85);
+      }
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+      }
+      .badge {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1e40af;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      @media (max-width: 720px) {
+        .hero { padding-top: 48px; }
+        p.lead { font-size: 18px; }
+      }
+    </style>
+    <script>
+      window.TOGU_CHAT_CONFIG = {
+        apiBaseUrl: '/api',
+        title: 'Помощник ТОГУ',
+        subtitle: 'Тестовый gateway · demo mode',
+        accentColor: '#1d4ed8',
+        welcomeMessage: 'Здравствуйте! Это демонстрация пользовательского шлюза. Можете проверить механику, UI и сценарии без реального backend-а.',
+        quickActions: ['Документы', 'Контакты', 'Общежитие', 'Telegram'],
+        persistHistory: true
+      };
+    </script>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <strong>TOGU Gateways Demo</strong>
+        <span class="badge">Виджет уже активен в правом нижнем углу</span>
+      </div>
+    </div>
+
+    <main class="hero">
+      <span class="eyebrow">Два шлюза · один backend API</span>
+      <h1>Готовый прототип сайта‑виджета и Telegram‑бота для вашего бота ТОГУ</h1>
+      <p class="lead">
+        Этот экран нужен только для визуального теста. Справа внизу уже работает чат‑виджет. Telegram‑шлюз использует тот же API и запускается отдельной командой.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Что уже есть</h3>
+          <p>Плавающий launcher, раскрывающееся окно, история диалога, быстрые кнопки, индикатор печати, карточки источников и адаптация под мобильный экран.</p>
+        </article>
+        <article class="card">
+          <h3>Telegram‑канал</h3>
+          <p>Long polling, команды /start /help /reset, reply keyboard, inline quick replies и отправка запросов в единый /api/chat.</p>
+        </article>
+        <article class="card">
+          <h3>Что менять потом</h3>
+          <p>Достаточно заменить mock API на ваш реальный router / script engine / RAG. UI и механика шлюзов уже останутся готовыми.</p>
+        </article>
+      </div>
+
+      <div class="code"><code>&lt;script&gt;
+window.TOGU_CHAT_CONFIG = { apiBaseUrl: 'https://your-domain/api' };
+&lt;/script&gt;
+&lt;script src="https://your-domain/embed.js" defer&gt;&lt;/script&gt;</code></div>
+
+      <p class="footer-note">Совет: сначала протестируйте локально, затем вынесите public/embed.js на ваш домен и подключите реальный backend.</p>
+    </main>
+
+    <script src="/widget.js" defer></script>
+  </body>
+</html>

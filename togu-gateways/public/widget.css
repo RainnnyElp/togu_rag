@@ -1,0 +1,351 @@
+:root {
+  --togu-brand: #d81d1d;
+  --togu-brand-strong: #af1e1e;
+  --togu-text: #2a0f0f;
+  --togu-muted: #8b6464;
+  --togu-line: #d8e2f0;
+  --togu-surface: #ffffff;
+  --togu-bg-soft: #eef4ff;
+  --togu-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+}
+
+.togu-chat-root,
+.togu-chat-root * {
+  box-sizing: border-box;
+}
+
+.togu-chat-root {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 999999;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.togu-chat-launcher {
+  width: 66px;
+  height: 66px;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--togu-brand), var(--togu-brand-strong));
+  box-shadow: var(--togu-shadow);
+  color: white;
+  font-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.togu-chat-launcher:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.togu-chat-unread {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.28);
+}
+
+.togu-chat-window {
+  position: absolute;
+  right: 0;
+  bottom: 84px;
+  width: min(390px, calc(100vw - 22px));
+  height: min(690px, calc(100vh - 120px));
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(216, 226, 240, 0.95);
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.22);
+  backdrop-filter: blur(18px);
+}
+
+.togu-chat-window.is-open {
+  display: flex;
+}
+
+.togu-chat-header {
+  padding: 18px 18px 16px;
+  color: white;
+  background: linear-gradient(135deg, var(--togu-brand), var(--togu-brand-strong));
+}
+
+.togu-chat-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.togu-chat-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.togu-chat-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.togu-chat-controls {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.togu-chat-control {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.14);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.togu-chat-body {
+  flex: 1;
+  padding: 18px;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  overflow: auto;
+}
+
+.togu-chat-start {
+  background: white;
+  border: 1px solid var(--togu-line);
+  border-radius: 20px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.togu-chat-start-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--togu-text);
+}
+
+.togu-chat-start-text {
+  margin: 0;
+  color: var(--togu-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.togu-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.togu-chip {
+  border: 1px solid #eabfbf;
+  background: white;
+  color: var(--togu-brand-strong);
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.togu-message {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.togu-message.user {
+  justify-content: flex-end;
+}
+
+.togu-bubble {
+  max-width: 86%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.togu-message.user .togu-bubble {
+  color: white;
+  background: linear-gradient(135deg, var(--togu-brand), var(--togu-brand-strong));
+  border-bottom-right-radius: 6px;
+}
+
+.togu-message.assistant .togu-bubble {
+  color: var(--togu-text);
+  background: white;
+  border: 1px solid var(--togu-line);
+  border-bottom-left-radius: 6px;
+}
+
+.togu-meta {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--togu-muted);
+}
+
+.togu-sources,
+.togu-cards,
+.togu-suggestions {
+  margin: 10px 0 16px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.togu-source,
+.togu-info-card {
+  display: block;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid var(--togu-line);
+  border-radius: 18px;
+  text-decoration: none;
+}
+
+.togu-source-title,
+.togu-info-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--togu-text);
+  margin: 0 0 4px;
+}
+
+.togu-source-label,
+.togu-info-card-line {
+  font-size: 12px;
+  color: var(--togu-muted);
+}
+
+.togu-info-card-line + .togu-info-card-line {
+  margin-top: 4px;
+}
+
+.togu-suggestion-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.togu-composer {
+  border-top: 1px solid rgba(240, 216, 216, 0.9);
+  background: rgba(255,255,255,0.96);
+  padding: 14px;
+}
+
+.togu-form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.togu-input {
+  flex: 1;
+  min-height: 46px;
+  max-height: 112px;
+  resize: none;
+  border-radius: 18px;
+  border: 1px solid #ecc8c8;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--togu-text);
+  background: #f8fbff;
+}
+
+.togu-submit {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--togu-brand), var(--togu-brand-strong));
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 14px 30px rgba(29, 78, 216, 0.18);
+}
+
+.togu-helper-row {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--togu-muted);
+  font-size: 12px;
+}
+
+.togu-link-button {
+  border: none;
+  background: transparent;
+  color: var(--togu-brand-strong);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.togu-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.togu-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #b89494;
+  animation: togu-bounce 1.1s infinite ease-in-out;
+}
+
+.togu-dot:nth-child(2) { animation-delay: 0.12s; }
+.togu-dot:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes togu-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .togu-chat-root {
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  .togu-chat-launcher {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .togu-chat-window {
+    width: 100vw;
+    height: 100vh;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    max-height: none;
+  }
+}
